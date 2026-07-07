@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html class="light" lang="uk"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>404 — Сторінку не знайдено | ZhKPaper</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="assets/theme.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/site.css"/>
+<style>
+    .paper-texture-404 { background-color: #f8fafc; background-image: url("https://www.transparenttextures.com/patterns/p6.png"); }
+</style>
+</head>
+<body data-page="404" class="bg-surface text-on-surface flex flex-col min-h-screen font-body-md">
+<div id="site-header"></div>
+
+<main class="page-offset flex-grow flex items-center justify-center relative overflow-hidden paper-texture-404 px-gutter py-xxl">
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+        <h2 class="text-404-glitch font-black text-industrial-navy" id="glitch">404</h2>
+    </div>
+    <div class="relative z-10 max-w-2xl w-full text-center flex flex-col items-center">
+        <div class="mb-lg transition-transform duration-500 hover:scale-105">
+            <div class="w-40 h-40 md:w-48 md:h-48 bg-white rounded-xl shadow-lg border border-outline-variant flex items-center justify-center p-8 relative">
+                <div class="w-full h-full border-2 border-industrial-navy/20 relative flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[80px] md:text-[100px] text-industrial-navy/30">inventory_2</span>
+                    <div class="absolute -top-4 -right-4 w-12 h-12 bg-industrial-orange rounded-full flex items-center justify-center shadow-md">
+                        <span class="material-symbols-outlined text-white text-2xl">question_mark</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <h1 class="text-display-lg-mobile md:text-display-lg font-bold text-industrial-navy mb-md">Сторінку не знайдено</h1>
+        <p class="font-body-lg text-body-lg text-on-surface-variant mb-xl max-w-lg">
+            Можливо, вона була переміщена або видалена. Поверніться на головну або скористайтесь пошуком.
+        </p>
+
+        <div class="w-full max-w-md mb-xl">
+            <form action="search.html" method="get" class="flex shadow-sm rounded-lg overflow-hidden border border-outline-variant focus-within:ring-2 focus-within:ring-industrial-navy transition-all">
+                <input name="q" class="flex-grow px-md py-3 bg-white border-none focus:ring-0 text-body-md outline-none" placeholder="Що ви шукаєте?" type="text"/>
+                <button class="bg-industrial-orange text-white px-lg py-3 font-label-md flex items-center gap-sm hover:brightness-110 active:scale-95 transition-all" type="submit">
+                    <span class="material-symbols-outlined">search</span>
+                    Шукати
+                </button>
+            </form>
+        </div>
+
+        <div class="flex flex-col md:flex-row items-center gap-md mb-xl">
+            <span class="text-on-surface-variant font-body-sm">або перейдіть до:</span>
+            <div class="flex flex-wrap justify-center gap-md">
+                <a class="text-industrial-navy font-label-md border-b border-industrial-navy/20 hover:border-industrial-navy transition-all" href="catalog.html">Каталог продукції</a>
+                <a class="text-industrial-navy font-label-md border-b border-industrial-navy/20 hover:border-industrial-navy transition-all" href="contact.html">Контакти</a>
+                <a class="text-industrial-navy font-label-md border-b border-industrial-navy/20 hover:border-industrial-navy transition-all" href="about.html">Про нас</a>
+            </div>
+        </div>
+
+        <a class="group flex items-center gap-md bg-industrial-orange text-white px-xl md:px-xxl py-4 rounded-lg font-label-md text-lg shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all" href="index.html">
+            <span class="material-symbols-outlined transition-transform group-hover:-translate-x-1">arrow_back</span>
+            На головну
+        </a>
+    </div>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/components.js"></script>
+<script>
+    document.addEventListener('mousemove', function (e) {
+        var g = document.getElementById('glitch');
+        if (!g) return;
+        var x = (window.innerWidth / 2 - e.pageX) / 50;
+        var y = (window.innerHeight / 2 - e.pageY) / 50;
+        g.style.transform = 'translate(' + x + 'px, ' + y + 'px)';
+    });
+</script>
+</body></html>

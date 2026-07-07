@@ -1,0 +1,46 @@
+/* ZhKPaper — спільні стилі */
+body { font-family: 'Inter', sans-serif; }
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  display: inline-block;
+  vertical-align: middle;
+}
+.icon-fill { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+
+.industrial-shadow { box-shadow: 0 4px 12px rgba(30, 58, 95, 0.08); }
+.bg-industrial-gradient { background: linear-gradient(135deg, #022448 0%, #1e3a5f 100%); }
+
+.product-card { transition: transform .2s ease, box-shadow .2s ease; }
+.product-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px -8px rgba(30,58,95,.15); }
+
+.custom-scrollbar::-webkit-scrollbar { width: 6px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: #c4c6cf; border-radius: 10px; }
+.scroll-hide::-webkit-scrollbar { display: none; }
+.scroll-hide { scrollbar-width: none; }
+
+/* Кошик-drawer */
+#zhk-cart-drawer { transform: translateX(100%); transition: transform .3s ease; }
+#zhk-cart-drawer.open { transform: translateX(0); }
+#zhk-cart-backdrop { opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+#zhk-cart-backdrop.open { opacity: 1; pointer-events: auto; }
+
+/* Мобільне меню */
+#zhk-mobile-menu { transform: translateX(-100%); transition: transform .3s ease; }
+#zhk-mobile-menu.open { transform: translateX(0); }
+
+/* Хедер: відступ під фіксований header */
+.page-offset { padding-top: 80px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* Стандартні інпути (checkout) */
+.input-standard { background:#f8fafc; border:1px solid #e2e8f0; border-radius:4px; padding:10px 12px; width:100%; font-size:14px; }
+.input-standard:focus { border-color:#022448; outline:none; box-shadow:0 0 0 1px #022448; }
+.form-card { background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:24px; margin-bottom:24px; box-shadow:0 1px 3px rgba(0,0,0,.05); }
+
+/* 404 */
+.text-404-glitch { font-size: clamp(120px, 15vw, 220px); line-height: 1; opacity: .08; user-select: none; }

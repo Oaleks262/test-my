@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html class="light" lang="uk"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Контакти | ZhKPaper — Жидачівський целюлозно-паперовий комбінат</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="assets/theme.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/site.css"/>
+<style>
+    .paper-texture { background-image: radial-gradient(circle at 2px 2px, rgba(0,0,0,.02) 1px, transparent 0); background-size: 32px 32px; }
+</style>
+</head>
+<body data-page="contact" class="bg-background text-on-surface font-body-md paper-texture">
+<div id="site-header"></div>
+
+<main class="page-offset">
+    <!-- Hero -->
+    <section class="bg-primary py-xl text-on-primary">
+        <div class="max-w-container-max mx-auto px-gutter">
+            <nav aria-label="Хлібні крихти" class="flex mb-sm gap-xs text-body-sm opacity-80">
+                <a class="hover:underline" href="index.html">Головна</a>
+                <span>/</span>
+                <span class="font-semibold">Контакти</span>
+            </nav>
+            <h1 class="font-headline-md text-headline-md lg:text-display-lg font-extrabold tracking-tight">Контакти</h1>
+        </div>
+    </section>
+
+    <div class="max-w-container-max mx-auto px-gutter py-xl md:py-xxl">
+        <div class="grid grid-cols-1 lg:grid-cols-10 gap-lg lg:gap-xl items-start">
+            <!-- Форма -->
+            <div class="lg:col-span-6">
+                <div class="bg-surface-container-lowest p-lg md:p-xl rounded-xl shadow-md border border-outline-variant">
+                    <h2 class="font-headline-md text-headline-md text-primary mb-lg">Написати нам</h2>
+                    <form class="grid grid-cols-1 md:grid-cols-2 gap-md" id="contactForm">
+                        <div class="md:col-span-2">
+                            <label class="block font-label-md text-label-md text-on-surface-variant mb-xs">ПІБ *</label>
+                            <input class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" placeholder="Введіть ваше повне ім'я" required type="text"/>
+                        </div>
+                        <div>
+                            <label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Телефон *</label>
+                            <input class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" placeholder="+38 (0__) ___-__-__" required type="tel"/>
+                        </div>
+                        <div>
+                            <label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Email *</label>
+                            <input class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" placeholder="example@email.com" required type="email"/>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Тема звернення</label>
+                            <select class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-md focus:border-primary focus:ring-1 focus:ring-primary outline-none appearance-none transition-all">
+                                <option>Замовлення</option>
+                                <option>Технічна підтримка</option>
+                                <option>Прайс-лист</option>
+                                <option>Інше</option>
+                            </select>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Повідомлення</label>
+                            <textarea class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" placeholder="Ваше повідомлення..." rows="4"></textarea>
+                        </div>
+                        <div class="md:col-span-2 flex items-start gap-md py-sm">
+                            <input class="mt-1 w-5 h-5 text-industrial-orange border-outline rounded focus:ring-industrial-orange" id="consent" type="checkbox"/>
+                            <label class="text-body-sm text-secondary" for="consent">
+                                Я погоджуюся на обробку моїх персональних даних згідно з Політикою конфіденційності.
+                            </label>
+                        </div>
+                        <div class="md:col-span-2 mt-md">
+                            <button class="w-full bg-industrial-orange text-white font-bold py-md rounded-lg shadow-sm hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-sm" type="submit">
+                                <span class="material-symbols-outlined icon-fill">send</span>
+                                Надіслати повідомлення
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Інфо-картки (заповнюються з єдиного конфігу) -->
+            <div class="lg:col-span-4 flex flex-col gap-lg" id="contact-cards"></div>
+        </div>
+    </div>
+
+    <!-- Карта -->
+    <section class="w-full h-[300px] md:h-[380px] relative overflow-hidden bg-surface-container-highest">
+        <div class="w-full h-full grayscale-[0.5] contrast-[1.1]">
+            <div class="w-full h-full bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBkFN4bpNIIhtIY2sX-mhDJMV2xAb0txRsbPbLjFyO6bg4HbLhxEsEtwlceVqK7S9E83togKvwTqgh6GW2GBHsH4SMF7BgeNDsuKKhwjuwvaFQ7fv_wnNxZZaGwQjYZJ4dI_Q0XdsXmBOlUDCDBkul1NacGJGVlBYi-bfkKXnZdqMcSam0gMQuFEF6xrYQBJApfzRBj2s3LmoVmHqZFyqA3pTPC0jW8XA9x9h8aYyILi5qquoA6uG7xq5GJncnNntdlPH3wDnH4')">
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <div class="bg-primary text-white p-md rounded-xl shadow-2xl flex items-center gap-sm">
+                        <span class="material-symbols-outlined icon-fill">location_on</span>
+                        <span class="font-bold">ZhKPaper — м. Жидачів</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/components.js"></script>
+<script>
+(function () {
+    var c = ZHK.config;
+    document.getElementById("contact-cards").innerHTML =
+        '<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant hover:border-primary hover:shadow-lg transition-all">' +
+            '<div class="flex items-center gap-md mb-md">' +
+                '<div class="w-12 h-12 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container"><span class="material-symbols-outlined">support_agent</span></div>' +
+                '<h3 class="font-headline-sm text-headline-sm text-primary">Відділ продажів</h3>' +
+            '</div>' +
+            '<div class="space-y-sm">' +
+                '<div class="flex items-center gap-sm text-body-md"><span class="material-symbols-outlined text-secondary">call</span><a class="hover:text-primary" href="' + c.phoneHref + '">' + c.phone + '</a></div>' +
+                '<div class="flex items-center gap-sm text-body-md"><span class="material-symbols-outlined text-secondary">mail</span><a class="hover:text-primary" href="mailto:' + c.email + '">' + c.email + '</a></div>' +
+                '<div class="flex items-center gap-sm text-body-md"><span class="material-symbols-outlined text-secondary">schedule</span><span>Пн-Пт 8:00 - 17:00</span></div>' +
+            '</div>' +
+        '</div>' +
+        '<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant hover:border-primary hover:shadow-lg transition-all">' +
+            '<div class="flex items-center gap-md mb-md">' +
+                '<div class="w-12 h-12 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container"><span class="material-symbols-outlined">factory</span></div>' +
+                '<h3 class="font-headline-sm text-headline-sm text-primary">Адреса виробництва</h3>' +
+            '</div>' +
+            '<div class="flex items-start gap-sm text-body-md"><span class="material-symbols-outlined text-secondary mt-1">location_on</span><p>' + c.address + '</p></div>' +
+        '</div>' +
+        '<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant hover:border-primary hover:shadow-lg transition-all">' +
+            '<div class="flex items-center gap-md mb-md">' +
+                '<div class="w-12 h-12 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container"><span class="material-symbols-outlined">receipt_long</span></div>' +
+                '<h3 class="font-headline-sm text-headline-sm text-primary">Реквізити</h3>' +
+            '</div>' +
+            '<div class="space-y-sm mb-lg">' +
+                '<p class="text-body-md"><span class="font-bold">ЄДРПОУ:</span> ' + c.edrpou + '</p>' +
+                '<p class="text-body-md"><span class="font-bold">Назва:</span> ПАТ «' + c.brandFull + '»</p>' +
+            '</div>' +
+            '<a class="inline-flex items-center gap-sm text-primary font-bold hover:underline" href="#"><span class="material-symbols-outlined">picture_as_pdf</span>Завантажити повні реквізити PDF</a>' +
+        '</div>';
+
+    document.getElementById("contactForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var btn = this.querySelector('button[type="submit"]');
+        var original = btn.innerHTML;
+        btn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Надсилання...';
+        btn.disabled = true;
+        setTimeout(function () {
+            btn.innerHTML = '<span class="material-symbols-outlined">check_circle</span> Повідомлення надіслано!';
+            btn.classList.replace("bg-industrial-orange", "bg-green-600");
+            setTimeout(function () {
+                e.target.reset();
+                btn.innerHTML = original;
+                btn.classList.replace("bg-green-600", "bg-industrial-orange");
+                btn.disabled = false;
+            }, 3000);
+        }, 1200);
+    });
+})();
+</script>
+</body></html>

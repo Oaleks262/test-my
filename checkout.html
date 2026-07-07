@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html class="light" lang="uk"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Оформлення замовлення | ZhKPaper</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="assets/theme.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/site.css"/>
+</head>
+<body data-page="checkout" class="text-on-surface bg-[#f8fafc] font-body-md">
+<div id="site-header"></div>
+
+<main class="page-offset max-w-container-max mx-auto px-gutter py-lg md:py-xl">
+    <!-- Прогрес -->
+    <div class="flex items-center justify-start md:justify-center mb-xl border-b border-outline-variant pb-md overflow-x-auto scroll-hide">
+        <div class="flex gap-md md:gap-xl whitespace-nowrap">
+            <div class="pb-sm px-sm md:px-md flex items-center gap-2 font-label-md text-label-md text-primary font-bold border-b-[3px] border-primary">
+                <span class="bg-primary text-on-primary w-6 h-6 rounded-full flex items-center justify-center text-xs">1</span>
+                Контактні дані
+            </div>
+            <div class="pb-sm px-sm md:px-md flex items-center gap-2 font-label-md text-label-md text-outline">
+                <span class="bg-outline-variant text-on-surface w-6 h-6 rounded-full flex items-center justify-center text-xs">2</span>
+                Доставка
+            </div>
+            <div class="pb-sm px-sm md:px-md flex items-center gap-2 font-label-md text-label-md text-outline">
+                <span class="bg-outline-variant text-on-surface w-6 h-6 rounded-full flex items-center justify-center text-xs">3</span>
+                Оплата
+            </div>
+            <div class="pb-sm px-sm md:px-md flex items-center gap-2 font-label-md text-label-md text-outline">
+                <span class="bg-outline-variant text-on-surface w-6 h-6 rounded-full flex items-center justify-center text-xs">4</span>
+                Підтвердження
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-10 gap-lg">
+        <!-- Форма -->
+        <div class="lg:col-span-6">
+            <section class="form-card">
+                <h2 class="text-headline-sm font-headline-sm text-primary mb-md">Ваші дані</h2>
+                <div class="flex flex-wrap gap-lg mb-lg">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input class="form-radio text-primary focus:ring-primary h-4 w-4" name="entity_type" type="radio"/>
+                        <span class="text-body-md">Фізична особа</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input checked class="form-radio text-primary focus:ring-primary h-4 w-4" name="entity_type" type="radio"/>
+                        <span class="text-body-md">Юридична особа</span>
+                    </label>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-md mb-md">
+                    <div><label class="block text-label-sm text-on-surface-variant mb-xs">Ім'я*</label><input class="input-standard" placeholder="Олександр" type="text"/></div>
+                    <div><label class="block text-label-sm text-on-surface-variant mb-xs">Прізвище*</label><input class="input-standard" placeholder="Мельник" type="text"/></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-md mb-md">
+                    <div><label class="block text-label-sm text-on-surface-variant mb-xs">Телефон*</label><input class="input-standard" placeholder="+380 00 000 0000" type="tel"/></div>
+                    <div><label class="block text-label-sm text-on-surface-variant mb-xs">Email*</label><input class="input-standard" placeholder="example@company.ua" type="email"/></div>
+                </div>
+                <div id="legal-fields" class="grid grid-cols-1 md:grid-cols-2 gap-md mb-lg">
+                    <div><label class="block text-label-sm text-on-surface-variant mb-xs">Назва компанії*</label><input class="input-standard" placeholder="ТОВ «Упаковка Плюс»" type="text"/></div>
+                    <div><label class="block text-label-sm text-on-surface-variant mb-xs">ЄДРПОУ*</label><input class="input-standard" placeholder="12345678" type="text"/></div>
+                </div>
+                <label class="flex items-center gap-2 cursor-pointer">
+                    <input class="form-checkbox rounded text-primary focus:ring-primary h-4 w-4" type="checkbox"/>
+                    <span class="text-body-sm text-on-surface-variant">Зберегти дані для наступних замовлень</span>
+                </label>
+            </section>
+
+            <section class="form-card">
+                <div class="flex items-center gap-2 mb-md">
+                    <h2 class="text-headline-sm font-headline-sm text-primary">Доставка</h2>
+                    <span class="material-symbols-outlined text-primary">local_shipping</span>
+                </div>
+                <div class="space-y-md mb-lg">
+                    <label class="p-md border border-primary rounded-lg flex items-center justify-between bg-primary-container/5 cursor-pointer gap-sm">
+                        <span class="flex items-center gap-3">
+                            <input checked class="form-radio text-primary focus:ring-primary" name="delivery" type="radio"/>
+                            <span class="flex flex-col"><span class="text-body-md font-bold">Нова Пошта</span>
+                            <span class="text-body-sm text-on-surface-variant">У відділення або кур'єром</span></span>
+                        </span>
+                        <span class="text-body-sm font-medium text-primary whitespace-nowrap">За тарифами</span>
+                    </label>
+                    <label class="p-md border border-outline-variant rounded-lg flex items-center justify-between hover:border-primary transition-colors cursor-pointer gap-sm">
+                        <span class="flex items-center gap-3">
+                            <input class="form-radio text-primary focus:ring-primary" name="delivery" type="radio"/>
+                            <span class="flex flex-col"><span class="text-body-md font-medium">Самовивіз з Жидачева</span>
+                            <span class="text-body-sm text-on-surface-variant">м. Жидачів, вул. Фабрична, 4</span></span>
+                        </span>
+                        <span class="text-body-sm font-medium text-green-700 whitespace-nowrap">Безкоштовно</span>
+                    </label>
+                    <label class="p-md border border-outline-variant rounded-lg flex items-center justify-between hover:border-primary transition-colors cursor-pointer gap-sm">
+                        <span class="flex items-center gap-3">
+                            <input class="form-radio text-primary focus:ring-primary" name="delivery" type="radio"/>
+                            <span class="flex flex-col"><span class="text-body-md font-medium">Власна доставка покупця</span>
+                            <span class="text-body-sm text-on-surface-variant">Ваш логістичний партнер</span></span>
+                        </span>
+                        <span class="text-body-sm font-medium">—</span>
+                    </label>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+                    <div>
+                        <label class="block text-label-sm text-on-surface-variant mb-xs">Місто</label>
+                        <div class="relative">
+                            <input class="input-standard pr-10" placeholder="Київ" type="text"/>
+                            <span class="material-symbols-outlined absolute right-3 top-2 text-outline">location_on</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-label-sm text-on-surface-variant mb-xs">№ Відділення / Поштомат</label>
+                        <input class="input-standard" placeholder="Відділення №10" type="text"/>
+                    </div>
+                </div>
+                <p class="mt-md text-body-sm text-on-surface-variant italic">Орієнтовно 2–3 робочі дні</p>
+            </section>
+
+            <section class="form-card">
+                <h2 class="text-headline-sm font-headline-sm text-primary mb-md">Оплата</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-md mb-lg" id="payment-options">
+                    <label class="p-md border border-primary bg-primary-container/5 rounded-lg cursor-pointer flex items-center gap-3">
+                        <input checked class="form-radio text-primary focus:ring-primary" name="payment" type="radio" data-fee="0.025"/>
+                        <span class="flex flex-col"><span class="text-body-md font-bold">WayForPay</span>
+                        <span class="text-label-sm text-on-surface-variant">Visa / Mastercard / Google Pay</span></span>
+                    </label>
+                    <label class="p-md border border-outline-variant rounded-lg hover:border-primary transition-colors cursor-pointer flex items-center gap-3">
+                        <input class="form-radio text-primary focus:ring-primary" name="payment" type="radio" data-fee="0.025"/>
+                        <span class="flex flex-col"><span class="text-body-md font-medium">LiqPay</span>
+                        <span class="text-label-sm text-on-surface-variant">Миттєва оплата Приват24</span></span>
+                    </label>
+                    <label class="p-md border border-outline-variant rounded-lg hover:border-primary transition-colors cursor-pointer flex items-center gap-3">
+                        <input class="form-radio text-primary focus:ring-primary" name="payment" type="radio" data-fee="0"/>
+                        <span class="flex flex-col"><span class="text-body-md font-medium">Оплата при отриманні</span>
+                        <span class="text-label-sm text-on-surface-variant">Післяплата</span></span>
+                    </label>
+                    <label class="p-md border border-outline-variant rounded-lg hover:border-primary transition-colors cursor-pointer flex items-center gap-3">
+                        <input class="form-radio text-primary focus:ring-primary" name="payment" type="radio" data-fee="0"/>
+                        <span class="flex flex-col"><span class="text-body-md font-medium">Безготівковий розрахунок</span>
+                        <span class="text-label-sm text-on-surface-variant">Рахунок-фактура (з ПДВ)</span></span>
+                    </label>
+                </div>
+                <div class="bg-tertiary-fixed text-on-tertiary-fixed p-md rounded flex items-start gap-3">
+                    <span class="material-symbols-outlined text-industrial-orange">info</span>
+                    <p class="text-body-sm">Комісія платіжної системи 2.5% буде додана до загальної суми замовлення при онлайн-оплаті.</p>
+                </div>
+            </section>
+
+            <section class="form-card">
+                <h2 class="text-headline-sm font-headline-sm text-primary mb-md">Коментар</h2>
+                <textarea class="input-standard min-h-[100px] mb-md" placeholder="Коментар до замовлення (наприклад, графік роботи складу чи особливі вимоги до пакування)"></textarea>
+                <label class="flex items-center gap-2 cursor-pointer">
+                    <input class="form-checkbox rounded text-primary focus:ring-primary h-4 w-4" type="checkbox"/>
+                    <span class="text-body-md">Потрібна рахунок-фактура</span>
+                </label>
+            </section>
+        </div>
+
+        <!-- Підсумок -->
+        <div class="lg:col-span-4">
+            <aside class="lg:sticky lg:top-[100px]">
+                <div class="form-card bg-surface-container-low border-2 border-primary/10">
+                    <h2 class="text-headline-sm font-headline-sm text-primary border-b border-outline-variant pb-md mb-md">Ваше замовлення</h2>
+                    <div id="checkout-items" class="space-y-md mb-lg"></div>
+                    <div class="space-y-sm border-t border-outline-variant pt-md mb-md">
+                        <div class="flex justify-between text-body-md">
+                            <span class="text-on-surface-variant">Вартість товарів:</span>
+                            <span id="co-items-sum">0 грн</span>
+                        </div>
+                        <div class="flex justify-between text-body-md">
+                            <span class="text-on-surface-variant">Доставка:</span>
+                            <span class="text-primary italic">Розраховується</span>
+                        </div>
+                        <div class="flex justify-between text-body-md" id="co-fee-row">
+                            <span class="text-on-surface-variant">Комісія платіжної системи (2.5%):</span>
+                            <span id="co-fee">0 грн</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center mb-lg pt-sm">
+                        <span class="text-headline-sm font-bold text-primary">РАЗОМ:</span>
+                        <span class="text-headline-md font-extrabold text-primary" id="co-total">0 грн</span>
+                    </div>
+                    <button id="confirm-order" class="w-full bg-industrial-orange text-white py-4 px-md rounded-lg font-headline-sm font-bold hover:opacity-90 transition-all shadow-md flex items-center justify-center gap-2 group mb-md">
+                        Підтвердити замовлення
+                        <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                    </button>
+                    <div class="text-center">
+                        <p class="text-label-sm text-on-surface-variant mb-md px-md leading-relaxed">
+                            Натискаючи кнопку, ви погоджуєтесь з <a class="underline text-primary" href="#">умовами надання послуг</a> та <a class="underline text-primary" href="#">політикою конфіденційності</a>.
+                        </p>
+                        <div class="flex items-center justify-center gap-2 text-on-surface-variant">
+                            <span class="material-symbols-outlined text-sm icon-fill">lock</span>
+                            <span class="text-label-sm font-medium uppercase tracking-widest">Захищена оплата</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/components.js"></script>
+<script>
+(function () {
+    var FEE_RATE = 0.025;
+    function currentFeeRate() {
+        var checked = document.querySelector('input[name="payment"]:checked');
+        return checked ? parseFloat(checked.getAttribute("data-fee") || "0") : 0;
+    }
+
+    function render() {
+        var items = ZHK.cart.items();
+        var box = document.getElementById("checkout-items");
+        if (!items.length) {
+            box.innerHTML = '<p class="text-on-surface-variant text-body-sm">Кошик порожній. <a class="text-primary underline" href="catalog.html">Перейти до каталогу</a></p>';
+        } else {
+            box.innerHTML = items.map(function (it) {
+                var p = it.product;
+                var img = p.img
+                    ? '<img alt="' + p.name + '" class="w-16 h-16 object-cover rounded border border-outline-variant bg-white" src="' + p.img + '"/>'
+                    : '<div class="w-16 h-16 rounded border border-outline-variant bg-white flex items-center justify-center text-outline"><span class="material-symbols-outlined">inventory_2</span></div>';
+                return '<div class="flex gap-md">' + img +
+                    '<div class="flex-1"><p class="text-body-md font-bold text-primary">' + p.name + '</p>' +
+                    '<div class="flex justify-between items-center mt-1">' +
+                    '<span class="text-body-sm text-on-surface-variant">Кількість: ' + it.qty + ' ' + p.unit + '</span>' +
+                    '<span class="text-body-md font-medium">' + ZHK.fmt(it.sum) + '</span></div></div></div>';
+            }).join("");
+        }
+        var sum = ZHK.cart.total();
+        var fee = Math.round(sum * currentFeeRate());
+        document.getElementById("co-items-sum").textContent = ZHK.fmt(sum);
+        document.getElementById("co-fee").textContent = ZHK.fmt(fee);
+        document.getElementById("co-fee-row").style.display = fee > 0 ? "" : "none";
+        document.getElementById("co-total").textContent = ZHK.fmt(sum + fee);
+    }
+
+    render();
+    document.addEventListener("zhk:cart-changed", render);
+    document.querySelectorAll('input[name="payment"]').forEach(function (r) { r.addEventListener("change", render); });
+
+    // Показ полів юрособи
+    document.querySelectorAll('input[name="entity_type"]').forEach(function (r, i) {
+        r.addEventListener("change", function () {
+            document.getElementById("legal-fields").style.display = (i === 1 && r.checked) || (i === 0 && !r.checked) ? "" : "none";
+        });
+    });
+    document.querySelectorAll('input[name="entity_type"]')[0].addEventListener("change", function () {
+        document.getElementById("legal-fields").style.display = "none";
+    });
+    document.querySelectorAll('input[name="entity_type"]')[1].addEventListener("change", function () {
+        document.getElementById("legal-fields").style.display = "";
+    });
+
+    // Демо-підтвердження (бекенда ще немає)
+    document.getElementById("confirm-order").addEventListener("click", function () {
+        if (!ZHK.cart.items().length) { window.location.href = "catalog.html"; return; }
+        var btn = this;
+        btn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Обробка...';
+        btn.disabled = true;
+        setTimeout(function () {
+            ZHK.cart.clear();
+            btn.classList.remove("bg-industrial-orange");
+            btn.classList.add("bg-green-600");
+            btn.innerHTML = '<span class="material-symbols-outlined">check_circle</span> Замовлення прийнято!';
+        }, 1200);
+    });
+})();
+</script>
+</body></html>

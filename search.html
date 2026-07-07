@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html class="light" lang="uk"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Пошук продукції | ZhKPaper</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="assets/theme.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/site.css"/>
+</head>
+<body data-page="search" class="bg-background text-on-surface font-body-md">
+<div id="site-header"></div>
+
+<main class="page-offset max-w-container-max mx-auto px-gutter py-xl min-h-[60vh]">
+    <!-- Пошуковий рядок -->
+    <section class="mb-xl">
+        <div class="w-full max-w-4xl">
+            <form id="search-form" class="flex flex-col sm:flex-row gap-sm">
+                <div class="relative flex-grow">
+                    <span class="absolute left-md top-1/2 -translate-y-1/2 text-outline material-symbols-outlined">search</span>
+                    <input id="search-input" name="q" class="w-full pl-xl pr-md py-3 sm:py-lg bg-surface-container-lowest border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none text-body-lg font-body-lg" placeholder="Пошук продукції..." type="text"/>
+                </div>
+                <button type="submit" class="bg-industrial-orange text-white px-xl sm:px-xxl py-3 sm:py-lg rounded-lg font-label-md hover:opacity-90 transition-all flex items-center justify-center gap-sm active:scale-95 shadow-sm">
+                    ЗНАЙТИ
+                </button>
+            </form>
+            <p id="results-count" class="mt-md text-on-surface-variant font-body-md hidden"></p>
+        </div>
+    </section>
+
+    <!-- Результати -->
+    <section id="results-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-lg hidden"></section>
+
+    <!-- Порожній стан -->
+    <section id="empty-state" class="hidden flex-col items-center justify-center text-center space-y-xl py-xl">
+        <div class="relative inline-block">
+            <span class="material-symbols-outlined text-[100px] md:text-[120px] text-outline-variant/40 select-none block -rotate-12" style="font-variation-settings: 'wght' 200;">search_off</span>
+        </div>
+        <div class="space-y-md">
+            <h1 class="font-headline-md text-headline-md text-on-surface">
+                Нічого не знайдено за запитом <span id="empty-query" class="text-primary italic"></span>
+            </h1>
+            <p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg mx-auto">
+                Ми перевірили каталог, але за цим запитом результатів немає.
+            </p>
+        </div>
+        <div class="bg-surface-container-low p-lg rounded-xl border border-outline-variant/30 max-w-md mx-auto">
+            <p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-sm">Спробуйте інший запит:</p>
+            <div class="flex flex-wrap justify-center gap-sm">
+                <a class="px-md py-xs bg-surface border border-outline-variant rounded-full font-body-sm text-primary hover:border-primary transition-colors" href="search.html?q=папір">папір</a>
+                <a class="px-md py-xs bg-surface border border-outline-variant rounded-full font-body-sm text-primary hover:border-primary transition-colors" href="search.html?q=картон">картон</a>
+                <a class="px-md py-xs bg-surface border border-outline-variant rounded-full font-body-sm text-primary hover:border-primary transition-colors" href="search.html?q=гофрокартон">гофрокартон</a>
+                <a class="px-md py-xs bg-surface border border-outline-variant rounded-full font-body-sm text-primary hover:border-primary transition-colors" href="search.html?q=лоток">лоток</a>
+            </div>
+        </div>
+        <div>
+            <a href="catalog.html" class="inline-block bg-industrial-orange text-white px-xl md:px-xxl py-4 rounded-lg font-headline-sm shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all active:translate-y-0">
+                Переглянути весь каталог
+            </a>
+        </div>
+        <div class="pt-lg flex flex-col items-center gap-sm">
+            <p class="font-body-sm text-body-sm text-outline">Потрібна допомога у виборі спеціального паперу?</p>
+            <a class="flex items-center gap-xs font-label-md text-primary hover:underline" href="contact.html">
+                <span class="material-symbols-outlined text-[18px]">support_agent</span>
+                Зв'язатися з менеджером
+            </a>
+        </div>
+    </section>
+
+    <!-- Початковий стан (без запиту) -->
+    <section id="initial-state" class="hidden text-center py-xl text-on-surface-variant">
+        <span class="material-symbols-outlined text-[80px] text-outline-variant/50 block mb-md">search</span>
+        <p class="font-body-lg">Введіть назву продукції, наприклад «флютинг» або «картон».</p>
+    </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/components.js"></script>
+<script>
+(function () {
+    var params = new URLSearchParams(location.search);
+    var q = (params.get("q") || "").trim();
+    var input = document.getElementById("search-input");
+    input.value = q;
+
+    var grid = document.getElementById("results-grid"),
+        count = document.getElementById("results-count"),
+        empty = document.getElementById("empty-state"),
+        initial = document.getElementById("initial-state");
+
+    function cardHTML(id, p) {
+        var img = p.img
+            ? '<img class="w-full h-full object-cover" alt="' + p.name + '" src="' + p.img + '"/>'
+            : '<div class="w-full h-full bg-slate-100 flex items-center justify-center"><span class="material-symbols-outlined text-6xl text-slate-300">inventory_2</span></div>';
+        return '<article class="product-card bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col hover:border-primary">' +
+            '<div class="aspect-square w-full relative overflow-hidden bg-surface-container-low">' + img + '</div>' +
+            '<div class="p-lg flex flex-col flex-grow">' +
+                '<h3 class="font-headline-sm text-headline-sm text-primary mb-xs">' + p.name + '</h3>' +
+                '<p class="text-on-surface-variant font-body-sm mb-lg">' + p.spec + '</p>' +
+                '<div class="mt-auto flex justify-between items-end">' +
+                    '<div><span class="block text-outline text-[11px] font-label-md uppercase">Від ціни</span>' +
+                    '<span class="text-headline-sm font-bold text-primary">' + ZHK.fmt(p.price) + '/' + p.unit + '</span></div>' +
+                    '<button data-add="' + id + '" class="bg-primary text-on-primary p-sm rounded hover:bg-primary-container transition-colors" aria-label="До кошика">' +
+                    '<span class="material-symbols-outlined">add_shopping_cart</span></button>' +
+                '</div>' +
+            '</div></article>';
+    }
+
+    if (!q) {
+        initial.classList.remove("hidden");
+        return;
+    }
+
+    var lower = q.toLowerCase();
+    var results = Object.keys(ZHK.products).filter(function (id) {
+        var p = ZHK.products[id];
+        return (p.name + " " + p.spec).toLowerCase().indexOf(lower) !== -1;
+    });
+
+    if (results.length) {
+        count.innerHTML = 'Знайдено <span class="font-bold text-on-surface">' + results.length + ' результатів</span> для «' + q.replace(/</g, "&lt;") + '»';
+        count.classList.remove("hidden");
+        grid.classList.remove("hidden");
+        grid.innerHTML = results.map(function (id) { return cardHTML(id, ZHK.products[id]); }).join("");
+    } else {
+        document.getElementById("empty-query").textContent = "«" + q + "»";
+        empty.classList.remove("hidden");
+        empty.classList.add("flex");
+    }
+})();
+</script>
+</body></html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html class="light" lang="uk"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Кошик | ZhKPaper</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="assets/theme.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/site.css"/>
+</head>
+<body data-page="cart" class="bg-surface text-on-surface font-body-md">
+<div id="site-header"></div>
+
+<main class="page-offset min-h-[60vh] px-gutter max-w-container-max mx-auto pb-xl">
+    <div class="py-lg md:py-xl">
+        <h1 class="font-headline-md text-headline-md text-primary">Кошик</h1>
+    </div>
+
+    <!-- Порожній кошик -->
+    <div id="cart-empty" class="hidden text-center py-xl">
+        <span class="material-symbols-outlined text-[90px] text-outline-variant/50 block mb-md">shopping_cart</span>
+        <p class="font-body-lg text-on-surface-variant mb-lg">Ваш кошик порожній.</p>
+        <a href="catalog.html" class="inline-block bg-industrial-orange text-white px-xl py-3 rounded-lg font-label-md hover:brightness-110 transition-all">Перейти до каталогу</a>
+    </div>
+
+    <div id="cart-content" class="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-lg lg:gap-xl items-start">
+        <!-- Товари -->
+        <div class="space-y-lg">
+            <!-- Десктоп: таблиця -->
+            <div class="hidden md:block overflow-x-auto bg-white rounded-lg border border-outline-variant shadow-sm">
+                <table class="w-full text-left border-collapse min-w-[700px]">
+                    <thead class="bg-primary text-white font-label-md text-label-md uppercase tracking-wider">
+                        <tr>
+                            <th class="px-lg py-md">Товар</th>
+                            <th class="px-lg py-md w-[140px]">Ціна</th>
+                            <th class="px-lg py-md w-[170px]">Кількість</th>
+                            <th class="px-lg py-md w-[140px]">Сума</th>
+                            <th class="px-lg py-md w-[80px]"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="cart-rows" class="divide-y divide-outline-variant"></tbody>
+                </table>
+            </div>
+            <!-- Мобільний: картки -->
+            <div id="cart-cards" class="md:hidden space-y-md"></div>
+
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-md">
+                <div class="flex gap-sm w-full sm:w-auto">
+                    <input class="bg-white border border-outline rounded-lg px-md py-2.5 focus:outline-none focus:ring-2 focus:ring-primary-container w-full sm:w-64 font-body-sm" placeholder="Промокод" type="text"/>
+                    <button class="bg-primary text-white px-lg py-2.5 rounded-lg font-label-md hover:brightness-110 transition-all shadow-sm active:scale-95">Застосувати</button>
+                </div>
+                <a class="flex items-center gap-xs text-primary font-semibold hover:underline group" href="catalog.html">
+                    <span class="material-symbols-outlined group-hover:-translate-x-1 transition-transform">arrow_back</span>
+                    Продовжити покупки
+                </a>
+            </div>
+        </div>
+
+        <!-- Підсумок -->
+        <aside class="lg:sticky lg:top-[100px]">
+            <div class="bg-white rounded-lg shadow-xl border border-outline-variant p-lg space-y-lg">
+                <h2 class="font-headline-sm text-headline-sm text-primary border-b border-outline-variant pb-md">Підсумок</h2>
+                <div class="space-y-lg">
+                    <div class="flex justify-between font-body-md">
+                        <span class="text-secondary">Вартість товарів:</span>
+                        <span class="text-primary font-bold text-lg" id="sum-items">0 грн</span>
+                    </div>
+                    <div class="flex justify-between font-body-sm">
+                        <span class="text-secondary">Доставка:</span>
+                        <span class="text-right text-primary italic font-medium">Розрахунок при оформленні</span>
+                    </div>
+                    <div class="pt-lg border-t border-outline-variant">
+                        <div class="flex justify-between items-end mb-lg">
+                            <span class="font-body-lg text-secondary">До оплати:</span>
+                            <span class="block text-[32px] md:text-[36px] leading-none font-bold text-primary" id="sum-total">0 грн</span>
+                        </div>
+                        <a href="checkout.html" class="w-full bg-industrial-orange text-white py-4 rounded-lg font-headline-sm flex items-center justify-center gap-sm hover:brightness-110 shadow-lg shadow-industrial-orange/30 transition-all active:scale-[0.98] uppercase tracking-wide">
+                            Оформити
+                            <span class="material-symbols-outlined">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="pt-md border-t border-outline-variant flex items-center justify-center gap-2 text-secondary/80">
+                    <span class="material-symbols-outlined text-[20px] icon-fill">lock</span>
+                    <span class="font-label-sm font-medium uppercase tracking-widest">Безпечна оплата SSL</span>
+                </div>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/components.js"></script>
+<script>
+(function () {
+    function render() {
+        var items = ZHK.cart.items();
+        var emptyBox = document.getElementById("cart-empty"),
+            content = document.getElementById("cart-content");
+        if (!items.length) {
+            emptyBox.classList.remove("hidden");
+            content.classList.add("hidden");
+            return;
+        }
+        emptyBox.classList.add("hidden");
+        content.classList.remove("hidden");
+
+        function imgHTML(p, size) {
+            return p.img
+                ? '<img alt="' + p.name + '" class="w-full h-full object-cover" src="' + p.img + '"/>'
+                : '<div class="w-full h-full flex items-center justify-center text-outline"><span class="material-symbols-outlined">inventory_2</span></div>';
+        }
+
+        document.getElementById("cart-rows").innerHTML = items.map(function (it) {
+            var p = it.product;
+            return '<tr class="hover:bg-surface-container-low transition-colors" data-cart-item="' + it.id + '">' +
+                '<td class="px-lg py-lg"><div class="flex items-center gap-md">' +
+                    '<div class="w-20 h-20 bg-surface-container rounded-lg overflow-hidden flex-shrink-0 border border-outline-variant">' + imgHTML(p) + '</div>' +
+                    '<div class="flex flex-col"><span class="font-body-md font-bold text-primary">' + p.name + '</span>' +
+                    '<span class="font-body-sm text-secondary mt-1">' + p.spec + '</span></div></div></td>' +
+                '<td class="px-lg py-lg text-primary font-medium">' + ZHK.fmt(p.price) + '/' + p.unit + '</td>' +
+                '<td class="px-lg py-lg"><div class="flex items-center border border-outline rounded-lg w-fit overflow-hidden bg-white">' +
+                    '<button data-qty-minus class="px-3 py-1.5 hover:bg-surface-container transition-colors text-primary font-bold">−</button>' +
+                    '<span class="px-4 py-1.5 border-x border-outline font-body-md min-w-[48px] text-center">' + it.qty + p.unit.charAt(0) + '</span>' +
+                    '<button data-qty-plus class="px-3 py-1.5 hover:bg-surface-container transition-colors text-primary font-bold">+</button></div></td>' +
+                '<td class="px-lg py-lg text-primary font-bold">' + ZHK.fmt(it.sum) + '</td>' +
+                '<td class="px-lg py-lg text-center"><button data-remove class="material-symbols-outlined text-error hover:scale-110 transition-transform" aria-label="Видалити">delete</button></td></tr>';
+        }).join("");
+
+        document.getElementById("cart-cards").innerHTML = items.map(function (it) {
+            var p = it.product;
+            return '<div class="bg-white rounded-lg border border-outline-variant p-md flex gap-md" data-cart-item="' + it.id + '">' +
+                '<div class="w-[72px] h-[72px] flex-shrink-0 bg-surface-container rounded overflow-hidden">' + imgHTML(p) + '</div>' +
+                '<div class="flex-1 min-w-0">' +
+                    '<div class="flex justify-between gap-sm"><h3 class="font-label-md text-primary">' + p.name + '</h3>' +
+                    '<button data-remove class="text-outline hover:text-error self-start" aria-label="Видалити"><span class="material-symbols-outlined text-[20px]">delete</span></button></div>' +
+                    '<p class="font-body-sm text-outline mb-sm">' + p.spec + ' · ' + ZHK.fmt(p.price) + '/' + p.unit + '</p>' +
+                    '<div class="flex items-center justify-between">' +
+                        '<div class="flex items-center border border-outline-variant rounded-lg">' +
+                            '<button data-qty-minus class="px-sm py-1 hover:bg-surface-container"><span class="material-symbols-outlined text-sm">remove</span></button>' +
+                            '<span class="px-md font-label-md">' + it.qty + '</span>' +
+                            '<button data-qty-plus class="px-sm py-1 hover:bg-surface-container"><span class="material-symbols-outlined text-sm">add</span></button></div>' +
+                        '<span class="font-headline-sm text-primary-container text-[17px]">' + ZHK.fmt(it.sum) + '</span>' +
+                    '</div></div></div>';
+        }).join("");
+
+        document.getElementById("sum-items").textContent = ZHK.fmt(ZHK.cart.total());
+        document.getElementById("sum-total").textContent = ZHK.fmt(ZHK.cart.total());
+    }
+    render();
+    document.addEventListener("zhk:cart-changed", render);
+})();
+</script>
+</body></html>
